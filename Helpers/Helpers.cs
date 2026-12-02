@@ -7,4 +7,9 @@ static class Helpers
             .Where(l => !string.IsNullOrWhiteSpace(l))
             .Select(l => int.Parse(l.Trim(), CultureInfo.InvariantCulture))
             .ToList();
+
+    public static List<char> ReadChars(string path) =>
+        File.ReadAllText(path)
+            .Where(c => !char.IsWhiteSpace(c))
+            .ToList();
 }
