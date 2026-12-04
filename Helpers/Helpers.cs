@@ -13,6 +13,16 @@ static class Helpers
             .Where(c => !char.IsWhiteSpace(c))
             .ToList();
 
+    public static List<char> ReadAllChars(string path) =>
+        File.ReadLines(path)
+            .SelectMany(line => line.Where(c => !char.IsWhiteSpace(c)))
+            .ToList();
+
+    public static List<List<char>> ReadCharLines(string path) =>
+        File.ReadLines(path)
+            .Select(line => line.Where(c => !char.IsWhiteSpace(c)).ToList())
+            .ToList();
+
     public static bool[][] ReadGrid(string path) =>
         File.ReadLines(path)
             .Where(l => !string.IsNullOrWhiteSpace(l))
