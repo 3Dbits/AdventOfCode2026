@@ -33,4 +33,10 @@ static class Helpers
                 _ => throw new FormatException($"Unexpected character '{c}'")
             }).ToArray())
             .ToArray();
+
+    public static List<string> ReadLines(string path) =>
+        File.ReadLines(path)
+            .Where(l => !string.IsNullOrWhiteSpace(l))
+            .Select(l => l.Trim())
+            .ToList();
 }
